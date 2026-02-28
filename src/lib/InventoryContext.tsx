@@ -47,6 +47,27 @@ const INITIAL_INVENTORY: Product[] = [
   { id: 28, name: 'Embalagem Unitária', type: 'raw_material', category: 'Embalagens', unit: 'un', currentStock: 200, minStock: 50, price: 0.80, isActive: true },
   { id: 29, name: 'Fita de Cetim', type: 'raw_material', category: 'Embalagens', unit: 'rl', currentStock: 5, minStock: 2, price: 15.00, isActive: true },
   { id: 30, name: 'Saco de Confeitar', type: 'raw_material', category: 'Utensílios', unit: 'un', currentStock: 50, minStock: 10, price: 1.50, isActive: true },
+  // Mais Itens
+  { id: 31, name: 'Bolo de Fubá', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 8, minStock: 3, price: 25.00, isActive: true },
+  { id: 32, name: 'Bolo de Milho', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 6, minStock: 3, price: 28.00, isActive: true },
+  { id: 33, name: 'Bolo de Laranja', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 7, minStock: 3, price: 25.00, isActive: true },
+  { id: 34, name: 'Bolo de Chocolate', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 5, minStock: 3, price: 35.00, isActive: true },
+  { id: 35, name: 'Pão Caseiro', type: 'finished', category: 'Pães', unit: 'un', currentStock: 12, minStock: 5, price: 15.00, isActive: true },
+  { id: 36, name: 'Pão Integral', type: 'finished', category: 'Pães', unit: 'un', currentStock: 10, minStock: 5, price: 18.00, isActive: true },
+  { id: 37, name: 'Sonho de Creme', type: 'finished', category: 'Doces', unit: 'un', currentStock: 20, minStock: 10, price: 5.00, isActive: true },
+  { id: 38, name: 'Sonho de Doce de Leite', type: 'finished', category: 'Doces', unit: 'un', currentStock: 18, minStock: 10, price: 5.00, isActive: true },
+  { id: 39, name: 'Carolina de Limão', type: 'finished', category: 'Doces', unit: 'un', currentStock: 25, minStock: 15, price: 3.50, isActive: true },
+  { id: 40, name: 'Carolina de Chocolate', type: 'finished', category: 'Doces', unit: 'un', currentStock: 25, minStock: 15, price: 3.50, isActive: true },
+  { id: 41, name: 'Bomba de Chocolate', type: 'finished', category: 'Doces', unit: 'un', currentStock: 15, minStock: 8, price: 6.00, isActive: true },
+  { id: 42, name: 'Bomba de Creme', type: 'finished', category: 'Doces', unit: 'un', currentStock: 15, minStock: 8, price: 6.00, isActive: true },
+  { id: 43, name: 'Quindim', type: 'finished', category: 'Doces', unit: 'un', currentStock: 20, minStock: 10, price: 4.50, isActive: true },
+  { id: 44, name: 'Brigadeirão', type: 'finished', category: 'Doces', unit: 'un', currentStock: 10, minStock: 5, price: 35.00, isActive: true },
+  { id: 45, name: 'Pudim de Leite', type: 'finished', category: 'Doces', unit: 'un', currentStock: 8, minStock: 4, price: 30.00, isActive: true },
+  { id: 46, name: 'Mousse de Maracujá', type: 'finished', category: 'Doces', unit: 'un', currentStock: 12, minStock: 6, price: 8.00, isActive: true },
+  { id: 47, name: 'Mousse de Chocolate', type: 'finished', category: 'Doces', unit: 'un', currentStock: 12, minStock: 6, price: 8.00, isActive: true },
+  { id: 48, name: 'Pavê de Chocolate', type: 'finished', category: 'Doces', unit: 'kg', currentStock: 5, minStock: 2, price: 45.00, isActive: true },
+  { id: 49, name: 'Torta Holandesa', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 4, minStock: 2, price: 65.00, isActive: true },
+  { id: 50, name: 'Cheesecake de Frutas Vermelhas', type: 'finished', category: 'Bolos', unit: 'un', currentStock: 3, minStock: 2, price: 70.00, isActive: true },
 ];
 
 type InventoryContextType = {

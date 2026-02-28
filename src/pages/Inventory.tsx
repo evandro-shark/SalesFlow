@@ -94,12 +94,12 @@ export default function Inventory() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Estoque e Produtos</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Estoque e Produtos</h2>
           <p className="text-slate-500">Gerencie seus produtos e insumos.</p>
         </div>
         <button 
           onClick={openNewModal}
-          className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+          className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
         >
           <Plus size={20} />
           Novo Item
@@ -108,7 +108,7 @@ export default function Inventory() {
 
       {/* Dashboard Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
           <div className="p-3 bg-amber-100 text-amber-600 rounded-xl">
             <AlertTriangle size={24} />
           </div>
@@ -118,7 +118,7 @@ export default function Inventory() {
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
           <div className="p-3 bg-emerald-100 text-emerald-600 rounded-xl">
             <Box size={24} />
           </div>
@@ -128,7 +128,7 @@ export default function Inventory() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
           <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
             <TrendingUp size={24} />
           </div>
@@ -145,26 +145,26 @@ export default function Inventory() {
           onClick={() => setActiveTab('finished')}
           className={cn(
             "pb-3 px-4 font-medium transition-colors relative",
-            activeTab === 'finished' ? "text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+            activeTab === 'finished' ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
           )}
         >
           Produtos Finais
-          {activeTab === 'finished' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4513]" />}
+          {activeTab === 'finished' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-800" />}
         </button>
         <button
           onClick={() => setActiveTab('raw_material')}
           className={cn(
             "pb-3 px-4 font-medium transition-colors relative",
-            activeTab === 'raw_material' ? "text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+            activeTab === 'raw_material' ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
           )}
         >
           Matéria-Prima
-          {activeTab === 'raw_material' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4513]" />}
+          {activeTab === 'raw_material' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-800" />}
         </button>
       </div>
 
       {/* Filters & Search */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-3">
+      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3">
         <Search className="text-slate-400" size={20} />
         <input 
           type="text" 
@@ -176,7 +176,7 @@ export default function Inventory() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left">
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
@@ -270,7 +270,7 @@ export default function Inventory() {
               className="bg-white rounded-2xl p-6 w-full max-w-lg shadow-xl"
             >
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-bold text-[#8B4513]">
+                <h3 className="text-xl font-bold text-slate-800">
                   {editingId ? 'Editar Item' : 'Novo Item'}
                 </h3>
                 <button onClick={handleCloseModal} className="text-slate-400 hover:text-slate-600">
@@ -283,10 +283,10 @@ export default function Inventory() {
                   <label className="block text-sm font-medium text-slate-700 mb-1">Nome do Item</label>
                   <input 
                     required
-                    className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                    className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                     value={newItem.name}
                     onChange={e => setNewItem({...newItem, name: e.target.value})}
-                    placeholder="Ex: Brigadeiro Gourmet"
+                    placeholder="Ex: Produto Exemplo"
                   />
                 </div>
 
@@ -295,16 +295,16 @@ export default function Inventory() {
                     <label className="block text-sm font-medium text-slate-700 mb-1">Categoria</label>
                     <input 
                       required
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                       value={newItem.category}
                       onChange={e => setNewItem({...newItem, category: e.target.value})}
-                      placeholder="Ex: Doces"
+                      placeholder="Ex: Geral"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">Unidade</label>
                     <select 
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                       value={newItem.unit}
                       onChange={e => setNewItem({...newItem, unit: e.target.value})}
                     >
@@ -324,7 +324,7 @@ export default function Inventory() {
                       type="number"
                       step="0.01"
                       required
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                       value={newItem.currentStock}
                       onChange={e => setNewItem({...newItem, currentStock: parseFloat(e.target.value)})}
                     />
@@ -335,7 +335,7 @@ export default function Inventory() {
                       type="number"
                       step="0.01"
                       required
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                       value={newItem.minStock}
                       onChange={e => setNewItem({...newItem, minStock: parseFloat(e.target.value)})}
                     />
@@ -350,7 +350,7 @@ export default function Inventory() {
                     type="number"
                     step="0.01"
                     required
-                    className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                    className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                     value={newItem.price}
                     onChange={e => setNewItem({...newItem, price: parseFloat(e.target.value)})}
                   />
@@ -362,7 +362,7 @@ export default function Inventory() {
                     id="isActive"
                     checked={newItem.isActive}
                     onChange={e => setNewItem({...newItem, isActive: e.target.checked})}
-                    className="w-4 h-4 text-[#8B4513] rounded focus:ring-[#8B4513]"
+                    className="w-4 h-4 text-blue-600 rounded focus:ring-blue-600"
                   />
                   <label htmlFor="isActive" className="text-sm text-slate-700">Item Ativo</label>
                 </div>
@@ -377,7 +377,7 @@ export default function Inventory() {
                   </button>
                   <button 
                     type="submit" 
-                    className="flex-1 py-3 bg-[#8B4513] text-white rounded-xl hover:bg-[#6d360f] font-medium shadow-lg shadow-[#8B4513]/20"
+                    className="flex-1 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-medium shadow-lg shadow-blue-600/20"
                   >
                     Salvar Item
                   </button>

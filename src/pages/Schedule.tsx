@@ -70,12 +70,12 @@ export default function Schedule() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Agenda</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Agenda</h2>
           <p className="text-slate-500">Entregas e cobranças programadas.</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+          className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
         >
           <CalendarIcon size={20} />
           Agendar
@@ -101,7 +101,7 @@ export default function Schedule() {
                     "p-4 rounded-xl border transition-all flex items-center gap-4",
                     item.status === 'completed' 
                       ? "bg-slate-50 border-slate-100 opacity-60" 
-                      : "bg-white border-[#EAD6D6] shadow-sm hover:shadow-md"
+                      : "bg-white border-slate-200 shadow-sm hover:shadow-md"
                   )}
                 >
                   <button 
@@ -155,13 +155,13 @@ export default function Schedule() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-xl font-bold text-[#8B4513] mb-4">Novo Agendamento</h3>
+            <h3 className="text-xl font-bold text-slate-800 mb-4">Novo Agendamento</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Cliente</label>
                 <select 
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newSchedule.customer_id}
                   onChange={e => setNewSchedule({...newSchedule, customer_id: e.target.value})}
                 >
@@ -174,7 +174,7 @@ export default function Schedule() {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Tipo</label>
                 <select 
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newSchedule.type}
                   onChange={e => setNewSchedule({...newSchedule, type: e.target.value as any})}
                 >
@@ -187,7 +187,7 @@ export default function Schedule() {
                 <input 
                   type="date"
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newSchedule.scheduled_date}
                   onChange={e => setNewSchedule({...newSchedule, scheduled_date: e.target.value})}
                 />
@@ -195,7 +195,7 @@ export default function Schedule() {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Notas</label>
                 <input 
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newSchedule.notes}
                   onChange={e => setNewSchedule({...newSchedule, notes: e.target.value})}
                 />
@@ -210,7 +210,7 @@ export default function Schedule() {
                 </button>
                 <button 
                   type="submit" 
-                  className="flex-1 py-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#6d360f]"
+                  className="flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                 >
                   Agendar
                 </button>

@@ -59,12 +59,12 @@ export default function Finance() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Financeiro</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Financeiro</h2>
           <p className="text-slate-500">Visão completa da saúde do seu negócio.</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+          className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
         >
           <Plus size={20} />
           Registrar Despesa
@@ -73,7 +73,7 @@ export default function Finance() {
 
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
                 <TrendingUp size={20} />
@@ -84,7 +84,7 @@ export default function Finance() {
             <p className="text-xs text-slate-400 mt-1">Total de vendas</p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 bg-rose-100 text-rose-700 rounded-lg">
                 <TrendingDown size={20} />
@@ -95,7 +95,7 @@ export default function Finance() {
             <p className="text-xs text-slate-400 mt-1">Compras e custos</p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 bg-blue-100 text-blue-700 rounded-lg">
                 <DollarSign size={20} />
@@ -108,7 +108,7 @@ export default function Finance() {
             <p className="text-xs text-slate-400 mt-1">Faturamento - Despesas</p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 bg-amber-100 text-amber-700 rounded-lg">
                 <Wallet size={20} />
@@ -123,7 +123,7 @@ export default function Finance() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chart */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+        <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <h3 className="font-bold text-slate-700 mb-6 flex items-center gap-2">
             <BarChart3 size={20} />
             Fluxo de Caixa (Últimos 6 Meses)
@@ -149,7 +149,7 @@ export default function Finance() {
         </div>
 
         {/* Top Products */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <h3 className="font-bold text-slate-700 mb-4">🏆 Mais Vendidos</h3>
           <div className="space-y-4">
             {stats?.topProducts.map((product, idx) => (
@@ -158,7 +158,7 @@ export default function Finance() {
                   <p className="font-bold text-slate-800 text-sm">{product.name}</p>
                   <p className="text-xs text-slate-500">{product.quantity} unidades vendidas</p>
                 </div>
-                <p className="font-bold text-[#8B4513] text-sm">{formatCurrency(product.total)}</p>
+                <p className="font-bold text-blue-600 text-sm">{formatCurrency(product.total)}</p>
               </div>
             ))}
             {stats?.topProducts.length === 0 && (
@@ -169,7 +169,7 @@ export default function Finance() {
       </div>
 
       {/* Recent Purchases Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="p-4 border-b border-slate-100 bg-slate-50/50">
           <h3 className="font-bold text-slate-700 flex items-center gap-2">
             <ShoppingCart size={18} />
@@ -213,14 +213,14 @@ export default function Finance() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-xl font-bold text-[#8B4513] mb-4">Registrar Despesa</h3>
+            <h3 className="text-xl font-bold text-slate-800 mb-4">Registrar Despesa</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Item / Insumo</label>
                 <input 
                   required
                   placeholder="Ex: Leite Condensado (CX)"
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newPurchase.item_name}
                   onChange={e => setNewPurchase({...newPurchase, item_name: e.target.value})}
                 />
@@ -231,7 +231,7 @@ export default function Finance() {
                   type="number"
                   step="0.01"
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newPurchase.cost}
                   onChange={e => setNewPurchase({...newPurchase, cost: e.target.value})}
                 />
@@ -239,7 +239,7 @@ export default function Finance() {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Fornecedor (Opcional)</label>
                 <input 
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newPurchase.supplier}
                   onChange={e => setNewPurchase({...newPurchase, supplier: e.target.value})}
                 />
@@ -249,7 +249,7 @@ export default function Finance() {
                 <input 
                   type="date"
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newPurchase.date}
                   onChange={e => setNewPurchase({...newPurchase, date: e.target.value})}
                 />
@@ -264,7 +264,7 @@ export default function Finance() {
                 </button>
                 <button 
                   type="submit" 
-                  className="flex-1 py-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#6d360f]"
+                  className="flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                 >
                   Salvar
                 </button>

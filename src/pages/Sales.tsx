@@ -11,6 +11,26 @@ const MOCK_CUSTOMERS = [
   { id: 2, name: 'João Santos' },
   { id: 3, name: 'Ana Oliveira' },
   { id: 4, name: 'Pedro Costa' },
+  { id: 5, name: 'Lucas Pereira' },
+  { id: 6, name: 'Carla Souza' },
+  { id: 7, name: 'Marcos Lima' },
+  { id: 8, name: 'Fernanda Alves' },
+  { id: 9, name: 'Roberto Ferreira' },
+  { id: 10, name: 'Juliana Costa' },
+  { id: 11, name: 'Ricardo Gomes' },
+  { id: 12, name: 'Patricia Rocha' },
+  { id: 13, name: 'Gabriel Martins' },
+  { id: 14, name: 'Vanessa Lopes' },
+  { id: 15, name: 'Thiago Barbosa' },
+  { id: 16, name: 'Camila Ribeiro' },
+  { id: 17, name: 'Felipe Moraes' },
+  { id: 18, name: 'Amanda Carvalho' },
+  { id: 19, name: 'Bruno Castro' },
+  { id: 20, name: 'Beatriz Santos' },
+  { id: 21, name: 'Rodrigo Silva' },
+  { id: 22, name: 'Larissa Oliveira' },
+  { id: 23, name: 'Eduardo Souza' },
+  { id: 24, name: 'Mariana Lima' },
 ];
 
 type CartItem = Product & {
@@ -112,7 +132,7 @@ export default function Sales() {
   // Render function for Cart Content to avoid remounting issues
   const renderCartContent = (isMobile = false) => (
     <div className={cn("flex flex-col h-full", isMobile ? "p-0" : "")}>
-      <div className={cn("p-6 bg-[#8B4513] text-white", isMobile ? "sticky top-0 z-10" : "")}>
+      <div className={cn("p-6 bg-slate-800 text-white", isMobile ? "sticky top-0 z-10" : "")}>
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold flex items-center gap-2">
             <ShoppingCart /> Carrinho
@@ -130,7 +150,7 @@ export default function Sales() {
         <div className="relative">
           <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
           <select
-            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#8B4513]/20 appearance-none"
+            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-600/20 appearance-none"
             value={selectedCustomer}
             onChange={e => setSelectedCustomer(e.target.value)}
           >
@@ -183,12 +203,12 @@ export default function Sales() {
       <div className="p-6 bg-slate-50 border-t border-slate-100 space-y-4">
         <div className="flex justify-between items-center text-lg font-bold text-slate-800">
           <span>Total</span>
-          <span className="text-2xl text-[#8B4513]">{formatCurrency(cartTotal)}</span>
+          <span className="text-2xl text-blue-600">{formatCurrency(cartTotal)}</span>
         </div>
         <button
           onClick={handleCheckout}
           disabled={cart.length === 0 || !selectedCustomer}
-          className="w-full py-4 bg-[#8B4513] text-white rounded-xl font-bold text-lg hover:bg-[#6d360f] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#8B4513]/20"
+          className="w-full py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/20"
         >
           <Check /> Finalizar Venda
         </button>
@@ -202,13 +222,13 @@ export default function Sales() {
       <div className="flex-1 flex flex-col gap-4 lg:gap-6 overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#8B4513]">Nova Venda</h2>
+            <h2 className="text-2xl lg:text-3xl font-serif font-bold text-slate-800">Nova Venda</h2>
             <p className="text-sm lg:text-base text-slate-500">Selecione os produtos para adicionar ao carrinho.</p>
           </div>
         </div>
 
         <div className="flex gap-4 items-center">
-          <div className="bg-white p-3 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-3 flex-1">
+          <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 flex-1">
             <Search className="text-slate-400" />
             <input 
               type="text" 
@@ -229,8 +249,8 @@ export default function Sales() {
               className={cn(
                 "px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors flex-shrink-0",
                 selectedCategory === cat
-                  ? "bg-[#8B4513] text-white shadow-md"
-                  : "bg-white text-slate-600 border border-[#EAD6D6] hover:bg-[#FFF0F5]"
+                  ? "bg-slate-800 text-white shadow-md"
+                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
               )}
             >
               {cat}
@@ -254,17 +274,17 @@ export default function Sales() {
                   "bg-white p-3 lg:p-4 rounded-2xl shadow-sm border flex flex-col items-center text-center gap-3 transition-all relative group",
                   isOutOfStock 
                     ? "opacity-60 border-slate-200 cursor-not-allowed" 
-                    : "border-[#EAD6D6] hover:border-[#8B4513]/30"
+                    : "border-slate-200 hover:border-blue-600/30"
                 )}
               >
                 {!isOutOfStock && (
-                  <div className="absolute top-2 right-2 bg-[#8B4513]/10 text-[#8B4513] p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-2 right-2 bg-blue-600/10 text-blue-600 p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                     <Plus size={16} />
                   </div>
                 )}
                 
-                <div className="w-14 h-14 lg:w-16 lg:h-16 bg-[#FFF0F5] rounded-full flex items-center justify-center text-2xl lg:text-3xl shadow-inner relative">
-                  {product.category === 'Doces' ? '🍬' : product.category === 'Bolos' ? '🍰' : product.category === 'Salgados' ? '🥟' : '🍽️'}
+                <div className="w-14 h-14 lg:w-16 lg:h-16 bg-slate-50 rounded-full flex items-center justify-center text-2xl lg:text-3xl shadow-inner relative">
+                  <ShoppingBag className="text-slate-400" size={24} />
                   
                   {isLowStock && (
                     <div className="absolute -bottom-1 -right-1 bg-amber-500 text-white p-1 rounded-full shadow-sm" title="Estoque Baixo">
@@ -275,7 +295,7 @@ export default function Sales() {
                 
                 <div className="w-full">
                   <h3 className="font-bold text-slate-800 text-sm lg:text-base line-clamp-2 leading-tight min-h-[2.5em] flex items-center justify-center">{product.name}</h3>
-                  <p className="text-[#8B4513] font-bold mt-1 text-lg">{formatCurrency(product.price)}</p>
+                  <p className="text-blue-600 font-bold mt-1 text-lg">{formatCurrency(product.price)}</p>
                   
                   <div className="mt-2 text-xs font-medium">
                     {isOutOfStock ? (
@@ -303,7 +323,7 @@ export default function Sales() {
       </div>
 
       {/* Desktop Cart Column */}
-      <div className="hidden lg:flex w-96 bg-white rounded-3xl shadow-lg border border-[#EAD6D6] flex-col overflow-hidden">
+      <div className="hidden lg:flex w-96 bg-white rounded-3xl shadow-lg border border-slate-200 flex-col overflow-hidden">
         {renderCartContent(false)}
       </div>
 
@@ -314,7 +334,7 @@ export default function Sales() {
             initial={{ y: 100 }}
             animate={{ y: 0 }}
             exit={{ y: 100 }}
-            className="lg:hidden fixed bottom-4 left-4 right-4 bg-[#8B4513] text-white p-4 rounded-2xl shadow-xl z-30 flex items-center justify-between cursor-pointer"
+            className="lg:hidden fixed bottom-4 left-4 right-4 bg-slate-800 text-white p-4 rounded-2xl shadow-xl z-30 flex items-center justify-between cursor-pointer"
             onClick={() => setIsCartOpen(true)}
           >
             <div className="flex items-center gap-3">
@@ -329,7 +349,7 @@ export default function Sales() {
                 <span className="font-bold text-lg">{formatCurrency(cartTotal)}</span>
               </div>
             </div>
-            <button className="bg-white text-[#8B4513] px-4 py-2 rounded-xl font-bold text-sm">
+            <button className="bg-white text-slate-800 px-4 py-2 rounded-xl font-bold text-sm">
               Ver Carrinho
             </button>
           </motion.div>

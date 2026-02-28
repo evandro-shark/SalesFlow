@@ -115,7 +115,7 @@ export default function Production() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Produção</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Produção</h2>
           <p className="text-slate-500">Controle de lotes e encomendas.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -125,7 +125,7 @@ export default function Production() {
                 onClick={() => setViewMode('grid')}
                 className={cn(
                   "p-2 rounded-md transition-colors",
-                  viewMode === 'grid' ? "bg-slate-100 text-[#8B4513]" : "text-slate-400 hover:text-slate-600"
+                  viewMode === 'grid' ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
                 )}
                 title="Visualização em Grade"
               >
@@ -135,7 +135,7 @@ export default function Production() {
                 onClick={() => setViewMode('list')}
                 className={cn(
                   "p-2 rounded-md transition-colors",
-                  viewMode === 'list' ? "bg-slate-100 text-[#8B4513]" : "text-slate-400 hover:text-slate-600"
+                  viewMode === 'list' ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
                 )}
                 title="Visualização em Lista"
               >
@@ -145,7 +145,7 @@ export default function Production() {
           )}
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+            className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Plus size={20} />
             Novo Lote
@@ -158,37 +158,37 @@ export default function Production() {
           onClick={() => setActiveTab('orders')}
           className={cn(
             "pb-3 px-4 font-medium transition-colors relative whitespace-nowrap",
-            activeTab === 'orders' ? "text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+            activeTab === 'orders' ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
           )}
         >
           Encomendas Pendentes
-          {activeTab === 'orders' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4513]" />}
+          {activeTab === 'orders' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-800" />}
         </button>
         <button
           onClick={() => setActiveTab('batches')}
           className={cn(
             "pb-3 px-4 font-medium transition-colors relative whitespace-nowrap",
-            activeTab === 'batches' ? "text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+            activeTab === 'batches' ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
           )}
         >
           Lotes de Produção
-          {activeTab === 'batches' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4513]" />}
+          {activeTab === 'batches' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-800" />}
         </button>
         <button
           onClick={() => setActiveTab('reports')}
           className={cn(
             "pb-3 px-4 font-medium transition-colors relative whitespace-nowrap flex items-center gap-2",
-            activeTab === 'reports' ? "text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+            activeTab === 'reports' ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
           )}
         >
           <BarChart3 size={16} /> Relatórios
-          {activeTab === 'reports' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4513]" />}
+          {activeTab === 'reports' && <motion.div layoutId="activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-800" />}
         </button>
       </div>
 
       {activeTab === 'reports' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <h3 className="text-lg font-bold text-slate-800 mb-6">Status das Encomendas</h3>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -213,7 +213,7 @@ export default function Production() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <h3 className="text-lg font-bold text-slate-800 mb-6">Top 5 Produtos Encomendados</h3>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -222,7 +222,7 @@ export default function Production() {
                   <XAxis type="number" />
                   <YAxis dataKey="name" type="category" width={100} tick={{fontSize: 12}} />
                   <Tooltip />
-                  <Bar dataKey="quantity" fill="#8B4513" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="quantity" fill="#2563eb" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -242,7 +242,7 @@ export default function Production() {
                 key={item.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white p-5 rounded-2xl shadow-sm border border-[#EAD6D6] flex flex-col justify-between"
+                className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex justify-between items-start mb-2">
@@ -258,7 +258,7 @@ export default function Production() {
                   <p className="text-slate-500 text-sm mb-4">Cliente: <span className="font-medium text-slate-700">{item.customer_name}</span></p>
                   
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-2xl font-bold text-[#8B4513]">{item.quantity}</span>
+                    <span className="text-2xl font-bold text-blue-600">{item.quantity}</span>
                     <span className="text-sm text-slate-500">unidades</span>
                   </div>
                 </div>
@@ -290,7 +290,7 @@ export default function Production() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <table className="w-full text-left">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
@@ -314,7 +314,7 @@ export default function Production() {
                   <tr key={item.id} className="hover:bg-slate-50 transition-colors">
                     <td className="p-4 font-medium text-slate-800">{item.product_name}</td>
                     <td className="p-4 text-slate-600">{item.customer_name}</td>
-                    <td className="p-4 font-bold text-[#8B4513]">{item.quantity}</td>
+                    <td className="p-4 font-bold text-blue-600">{item.quantity}</td>
                     <td className="p-4 text-slate-600">{formatDate(item.delivery_date)}</td>
                     <td className="p-4">
                       <span className={cn(
@@ -406,7 +406,7 @@ export default function Production() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <table className="w-full text-left">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
@@ -428,7 +428,7 @@ export default function Production() {
                 {batches.map(batch => (
                   <tr key={batch.id} className="hover:bg-slate-50 transition-colors">
                     <td className="p-4 font-medium text-slate-800">{batch.product_name}</td>
-                    <td className="p-4 font-bold text-[#8B4513]">{batch.quantity}</td>
+                    <td className="p-4 font-bold text-blue-600">{batch.quantity}</td>
                     <td className="p-4 text-slate-600">{formatDate(batch.due_date)}</td>
                     <td className="p-4">
                       <span className={cn(
@@ -470,14 +470,14 @@ export default function Production() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-xl font-bold text-[#8B4513] mb-4">Novo Lote de Produção</h3>
+            <h3 className="text-xl font-bold text-slate-800 mb-4">Novo Lote de Produção</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Produto</label>
                 <input 
                   required
                   placeholder="Ex: Brigadeiro Tradicional"
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newBatch.product_name}
                   onChange={e => setNewBatch({...newBatch, product_name: e.target.value})}
                 />
@@ -487,7 +487,7 @@ export default function Production() {
                 <input 
                   type="number"
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newBatch.quantity}
                   onChange={e => setNewBatch({...newBatch, quantity: e.target.value})}
                 />
@@ -497,7 +497,7 @@ export default function Production() {
                 <input 
                   type="date"
                   required
-                  className="w-full p-2 border border-slate-200 rounded-lg outline-none"
+                  className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                   value={newBatch.due_date}
                   onChange={e => setNewBatch({...newBatch, due_date: e.target.value})}
                 />
@@ -512,7 +512,7 @@ export default function Production() {
                 </button>
                 <button 
                   type="submit" 
-                  className="flex-1 py-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#6d360f]"
+                  className="flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                 >
                   Criar Lote
                 </button>

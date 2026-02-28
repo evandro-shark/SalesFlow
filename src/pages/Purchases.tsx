@@ -43,33 +43,33 @@ type Purchase = {
 const MOCK_PURCHASES: Purchase[] = [
   { 
     id: 1, 
-    supplier: 'Atacadão dos Doces', 
+    supplier: 'Distribuidora Central', 
     date: '2024-03-10', 
     status: 'received',
     totalAmount: 450.00,
     items: [
-      { id: '1', name: 'Leite Condensado', quantity: 50, unit: 'un', unitPrice: 6.50, total: 325.00 },
-      { id: '2', name: 'Creme de Leite', quantity: 25, unit: 'un', unitPrice: 5.00, total: 125.00 }
+      { id: '1', name: 'Papel A4', quantity: 10, unit: 'pct', unitPrice: 25.00, total: 250.00 },
+      { id: '2', name: 'Canetas', quantity: 50, unit: 'un', unitPrice: 4.00, total: 200.00 }
     ]
   },
   { 
     id: 2, 
-    supplier: 'Embalagens & Cia', 
+    supplier: 'Tech Solutions', 
     date: '2024-03-12', 
     status: 'pending',
-    totalAmount: 120.50,
+    totalAmount: 1200.50,
     items: [
-      { id: '3', name: 'Caixas para Brigadeiro', quantity: 100, unit: 'un', unitPrice: 1.205, total: 120.50 }
+      { id: '3', name: 'Teclado Mecânico', quantity: 5, unit: 'un', unitPrice: 240.10, total: 1200.50 }
     ]
   },
   { 
     id: 3, 
-    supplier: 'Mercado Central', 
+    supplier: 'Limpeza & Cia', 
     date: '2024-03-14', 
     status: 'pending',
     totalAmount: 85.90,
     items: [
-      { id: '4', name: 'Morangos Frescos', quantity: 5, unit: 'kg', unitPrice: 17.18, total: 85.90 }
+      { id: '4', name: 'Detergente', quantity: 5, unit: 'l', unitPrice: 17.18, total: 85.90 }
     ]
   },
 ];
@@ -248,12 +248,12 @@ export default function Purchases() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Compras</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Compras</h2>
           <p className="text-slate-500">Gestão de fornecedores e insumos.</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+          className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
         >
           <Plus size={20} />
           Nova Compra
@@ -262,7 +262,7 @@ export default function Purchases() {
 
       {/* Dashboard Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
           <div className="p-3 bg-rose-100 text-rose-600 rounded-xl">
             <DollarSign size={24} />
           </div>
@@ -272,7 +272,7 @@ export default function Purchases() {
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
           <div className="p-3 bg-amber-100 text-amber-600 rounded-xl">
             <Clock size={24} />
           </div>
@@ -282,8 +282,8 @@ export default function Purchases() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-4">
-          <div className="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+          <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
             <TrendingUp size={24} />
           </div>
           <div>
@@ -294,7 +294,7 @@ export default function Purchases() {
       </div>
 
       {/* Filters & Search */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-[#EAD6D6] flex flex-col md:flex-row gap-4">
+      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4">
         <div className="flex-1 flex items-center gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
           <Search className="text-slate-400" size={20} />
           <input 
@@ -342,7 +342,7 @@ export default function Purchases() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left">
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
@@ -474,7 +474,7 @@ export default function Purchases() {
               className="bg-white rounded-2xl p-6 w-full max-w-2xl shadow-xl my-8"
             >
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-bold text-[#8B4513]">
+                <h3 className="text-xl font-bold text-slate-800">
                   {editingId ? 'Editar Compra' : 'Nova Compra'}
                 </h3>
                 <button onClick={handleCloseModal} className="text-slate-400 hover:text-slate-600">
@@ -489,8 +489,8 @@ export default function Purchases() {
                     <label className="block text-sm font-medium text-slate-700 mb-1">Fornecedor</label>
                     <input 
                       required
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
-                      placeholder="Ex: Mercado Atacadista"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
+                      placeholder="Ex: Distribuidora Central"
                       value={newPurchase.supplier}
                       onChange={e => setNewPurchase({...newPurchase, supplier: e.target.value})}
                     />
@@ -500,7 +500,7 @@ export default function Purchases() {
                     <input 
                       type="date"
                       required
-                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-[#8B4513]"
+                      className="w-full p-2 border border-slate-200 rounded-lg outline-none focus:border-blue-600"
                       value={newPurchase.date}
                       onChange={e => setNewPurchase({...newPurchase, date: e.target.value})}
                     />
@@ -565,7 +565,7 @@ export default function Purchases() {
                       <button 
                         type="button"
                         onClick={handleAddItem}
-                        className="w-full p-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#6d360f] flex items-center justify-center"
+                        className="w-full p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center"
                       >
                         <Plus size={18} />
                       </button>
@@ -627,7 +627,7 @@ export default function Purchases() {
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-slate-500">Total do Pedido</p>
-                    <p className="text-2xl font-bold text-[#8B4513]">{formatCurrency(calculateTotal())}</p>
+                    <p className="text-2xl font-bold text-blue-600">{formatCurrency(calculateTotal())}</p>
                   </div>
                 </div>
 
@@ -641,7 +641,7 @@ export default function Purchases() {
                   </button>
                   <button 
                     type="submit" 
-                    className="flex-1 py-3 bg-[#8B4513] text-white rounded-xl hover:bg-[#6d360f] font-medium shadow-lg shadow-[#8B4513]/20"
+                    className="flex-1 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-medium shadow-lg shadow-blue-600/20"
                   >
                     {editingId ? 'Salvar Alterações' : 'Confirmar Compra'}
                   </button>

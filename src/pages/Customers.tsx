@@ -146,7 +146,7 @@ export default function Customers() {
     <div className="space-y-6 relative">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#8B4513]">Clientes</h2>
+          <h2 className="text-3xl font-serif font-bold text-slate-800">Clientes</h2>
           <p className="text-slate-500">Gerencie seus clientes finais.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -155,7 +155,7 @@ export default function Customers() {
               onClick={() => setActiveTab('list')}
               className={cn(
                 "px-3 py-2 rounded-md transition-colors text-sm font-medium",
-                activeTab === 'list' ? "bg-slate-100 text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+                activeTab === 'list' ? "bg-slate-100 text-slate-800" : "text-slate-500 hover:text-slate-700"
               )}
             >
               Lista
@@ -164,7 +164,7 @@ export default function Customers() {
               onClick={() => setActiveTab('reports')}
               className={cn(
                 "px-3 py-2 rounded-md transition-colors text-sm font-medium flex items-center gap-2",
-                activeTab === 'reports' ? "bg-slate-100 text-[#8B4513]" : "text-slate-500 hover:text-slate-700"
+                activeTab === 'reports' ? "bg-slate-100 text-slate-800" : "text-slate-500 hover:text-slate-700"
               )}
             >
               <BarChart3 size={16} /> Relatórios
@@ -172,7 +172,7 @@ export default function Customers() {
           </div>
           <button 
             onClick={() => handleOpenModal()}
-            className="bg-[#8B4513] text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-[#6d360f] transition-colors shadow-sm"
+            className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Plus size={20} />
             Novo Cliente
@@ -182,7 +182,7 @@ export default function Customers() {
 
       {activeTab === 'reports' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#EAD6D6]">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
             <h3 className="text-lg font-bold text-slate-800 mb-6">Maiores Devedores</h3>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -200,7 +200,7 @@ export default function Customers() {
       ) : (
         <>
           <div className="flex flex-col md:flex-row gap-4">
-            <div className="bg-white p-3 rounded-2xl shadow-sm border border-[#EAD6D6] flex items-center gap-3 flex-1">
+            <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 flex-1">
               <Search className="text-slate-400" />
               <input 
                 type="text" 
@@ -212,7 +212,7 @@ export default function Customers() {
             </div>
             
             <div className="flex items-center gap-2">
-               <div className="flex bg-white p-1 rounded-2xl border border-[#EAD6D6] shadow-sm">
+               <div className="flex bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
                 <button 
                   onClick={() => setFilter('all')}
                   className={cn("px-4 py-2 rounded-xl text-sm font-medium transition-colors", filter === 'all' ? "bg-slate-100 text-slate-800" : "text-slate-500 hover:bg-slate-50")}
@@ -227,12 +227,12 @@ export default function Customers() {
                 </button>
               </div>
 
-              <div className="bg-white p-1 rounded-xl border border-[#EAD6D6] shadow-sm flex h-full items-center">
+              <div className="bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex h-full items-center">
                 <button
                   onClick={() => setViewMode('grid')}
                   className={cn(
                     "p-2 rounded-lg transition-colors",
-                    viewMode === 'grid' ? "bg-slate-100 text-[#8B4513]" : "text-slate-400 hover:text-slate-600"
+                    viewMode === 'grid' ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
                   )}
                   title="Visualização em Grade"
                 >
@@ -242,7 +242,7 @@ export default function Customers() {
                   onClick={() => setViewMode('list')}
                   className={cn(
                     "p-2 rounded-lg transition-colors",
-                    viewMode === 'list' ? "bg-slate-100 text-[#8B4513]" : "text-slate-400 hover:text-slate-600"
+                    viewMode === 'list' ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
                   )}
                   title="Visualização em Lista"
                 >
@@ -313,7 +313,7 @@ export default function Customers() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl shadow-sm border border-[#EAD6D6] overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
               <table className="w-full text-left">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
@@ -389,11 +389,11 @@ export default function Customers() {
             />
             <motion.div 
               layoutId={`customer-${selectedCustomer.id}`}
-              className="fixed inset-y-0 right-0 w-full md:w-[520px] bg-white shadow-2xl z-50 p-0 overflow-y-auto border-l border-[#EAD6D6] flex flex-col"
+              className="fixed inset-y-0 right-0 w-full md:w-[520px] bg-white shadow-2xl z-50 p-0 overflow-y-auto border-l border-slate-200 flex flex-col"
             >
               {/* Header */}
               <div className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/80 backdrop-blur-md z-10">
-                <h2 className="text-2xl font-serif font-bold text-[#8B4513]">Detalhes do Cliente</h2>
+                <h2 className="text-2xl font-serif font-bold text-slate-800">Detalhes do Cliente</h2>
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => handleOpenModal(selectedCustomer)}
@@ -566,7 +566,7 @@ export default function Customers() {
               exit={{ opacity: 0, y: 20 }}
               className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl"
             >
-              <h3 className="text-xl font-bold text-[#8B4513] mb-4">
+              <h3 className="text-xl font-bold text-slate-800 mb-4">
                 {formData.id ? 'Editar Cliente' : 'Novo Cadastro'}
               </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -574,7 +574,7 @@ export default function Customers() {
                   <label className="block text-sm font-medium text-slate-700 mb-1">Nome</label>
                   <input 
                     required
-                    className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#8B4513]/20 outline-none"
+                    className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-600/20 outline-none"
                     value={formData.name}
                     onChange={e => setFormData({...formData, name: e.target.value})}
                   />
@@ -615,7 +615,7 @@ export default function Customers() {
                   </button>
                   <button 
                     type="submit" 
-                    className="flex-1 py-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#6d360f]"
+                    className="flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                   >
                     Salvar
                   </button>
@@ -695,7 +695,7 @@ function TransactionButton({ customer, type, onUpdate, compact = false }: { cust
               className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl"
               onClick={e => e.stopPropagation()}
             >
-              <h3 className="text-lg font-bold mb-4 text-center text-[#8B4513]">Como deseja registrar a venda?</h3>
+              <h3 className="text-lg font-bold mb-4 text-center text-slate-800">Como deseja registrar a venda?</h3>
               <div className="grid grid-cols-1 gap-3">
                 <button
                   onClick={() => navigate(`/sales?customerId=${customer.id}`)}
