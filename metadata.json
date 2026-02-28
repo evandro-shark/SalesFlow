@@ -1,0 +1,5 @@
+{
+  "name": "SalesFlow",
+  "description": "Sistema de gerenciamento de vendas: controle de devedores, pontos de venda, produção e entregas.",
+  "requestFramePermissions": []
+}
